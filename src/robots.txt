@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+# Não indexar o catálogo de assets diretamente
+Disallow: /assets/
+
+# Sitemap
+Sitemap: https://yugitcg.com.br/sitemap.xml

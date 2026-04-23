@@ -1,0 +1,145 @@
+<!-- ========== HERO ========== -->
+<section class="hero">
+  <div class="hero__bg-glyphs" aria-hidden="true"></div>
+  <div class="hero__bg-radial" aria-hidden="true"></div>
+
+  <div class="container hero__container">
+    <div class="hero__text" #heroTitle>
+      <span class="hero__eyebrow">YugiTCG &nbsp;·&nbsp; Edição Colecionador</span>
+      <h1 class="hero__title">
+        <span class="hero__title-line">Cartas Yu-Gi-Oh!</span>
+        <span class="hero__title-line hero__title-line--accent">em tamanho</span>
+        <span class="hero__title-line">aumentado.</span>
+      </h1>
+      <p class="hero__sub">
+        Suas cartas favoritas impressas em <strong>A4, A3 e A2</strong>,
+        com qualidade premium para coleção, decoração ou aquele duelo memorável
+        que merece estar na parede.
+      </p>
+      <div class="hero__cta">
+        <a routerLink="/catalogo" class="btn">Ver catálogo</a>
+        <a href="https://wa.me/5511900000000" target="_blank" rel="noopener" class="btn btn--ghost">Falar no WhatsApp</a>
+      </div>
+      <div class="hero__meta">
+        <div class="hero__meta-item"><strong>+30</strong><span>cartas no catálogo</span></div>
+        <div class="hero__meta-item"><strong>3</strong><span>tamanhos disponíveis</span></div>
+        <div class="hero__meta-item"><strong>BR</strong><span>envio para todo Brasil</span></div>
+      </div>
+    </div>
+
+    <div class="hero__visual" #heroCards>
+      <div class="hero__card" *ngFor="let c of heroDeck; let i = index" [style.zIndex]="10 - i">
+        <img [src]="c.image" [alt]="c.name" />
+        <div class="hero__card-glow"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero__scroll" aria-hidden="true">
+    <span></span>
+  </div>
+</section>
+
+<!-- ========== SOBRE ========== -->
+<section id="sobre" class="section section--about" data-reveal>
+  <div class="container section__inner">
+    <div class="section__head">
+      <span class="section-eyebrow">A loja</span>
+      <h2>Para colecionadores que pensam grande.</h2>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-grid__item card-texture">
+        <div class="about-grid__icon">
+          <svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor"><path d="M12 2L2 7l10 5 10-5-10-5zm0 7L2 14l10 5 10-5-10-5z"/></svg>
+        </div>
+        <h3>Impressão Premium</h3>
+        <p>Papel couché 300g com laminação fosca, cores fiéis e acabamento que valoriza cada detalhe da arte original.</p>
+      </div>
+
+      <div class="about-grid__item card-texture">
+        <div class="about-grid__icon">
+          <svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor"><path d="M3 3h18v18H3zM7 7h10v10H7z" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        </div>
+        <h3>Três Tamanhos</h3>
+        <p>A4 (21×30cm), A3 (30×42cm) e A2 (42×60cm). Escolha a escala perfeita para sua parede ou coleção.</p>
+      </div>
+
+      <div class="about-grid__item card-texture">
+        <div class="about-grid__icon">
+          <svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg>
+        </div>
+        <h3>Edições Lendárias</h3>
+        <p>Do clássico Mago Negro às variações secret rara, mantemos um catálogo curado com as cartas mais icônicas do TCG.</p>
+      </div>
+
+      <div class="about-grid__item card-texture">
+        <div class="about-grid__icon">
+          <svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg>
+        </div>
+        <h3>Envio Seguro</h3>
+        <p>Embalagem com proteção rígida em todos os pedidos. Despachamos para o Brasil inteiro via Correios e transportadora.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== DESTAQUES ========== -->
+<section class="section section--featured" data-reveal>
+  <div class="container">
+    <div class="section__head section__head--row">
+      <div>
+        <span class="section-eyebrow">Em destaque</span>
+        <h2>As mais procuradas</h2>
+      </div>
+      <a routerLink="/catalogo" class="btn btn--ghost">Ver todas →</a>
+    </div>
+
+    <div class="featured-grid">
+      <article class="feat-card card-texture" *ngFor="let c of featured">
+        <div class="feat-card__img-wrap">
+          <img [src]="c.image" [alt]="c.name" />
+        </div>
+        <div class="feat-card__body">
+          <span class="feat-card__rarity">{{ c.rarity }}</span>
+          <h3 class="feat-card__name">{{ c.name }}</h3>
+          <div class="feat-card__meta">
+            <span>{{ c.type }}</span>
+            <span *ngIf="c.attribute !== '—'">· {{ c.attribute }}</span>
+          </div>
+          <div class="feat-card__price">{{ formatBRL(c.price) }} <small>/ A4</small></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ========== CONTATO ========== -->
+<section id="contato" class="section section--contact" data-reveal>
+  <div class="container">
+    <div class="contact card-texture">
+      <div class="contact__left">
+        <span class="section-eyebrow">Contato</span>
+        <h2>Pronto para seu próximo duelo?</h2>
+        <p>
+          Faça seu pedido pelo WhatsApp ou Instagram. Aceitamos PIX, cartão e boleto.
+          Tem alguma carta especial em mente que não está no catálogo? Pergunte — provavelmente conseguimos.
+        </p>
+      </div>
+      <div class="contact__right">
+        <a href="https://wa.me/5511900000000?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20as%20cartas%20YugiTCG" target="_blank" rel="noopener" class="contact__channel">
+          <span class="contact__channel-label">WhatsApp</span>
+          <span class="contact__channel-value">(11) 90000-0000</span>
+        </a>
+        <a href="https://instagram.com/yugitcg.store" target="_blank" rel="noopener" class="contact__channel">
+          <span class="contact__channel-label">Instagram</span>
+          <span class="contact__channel-value">&#64;yugitcg.store</span>
+        </a>
+        <a href="mailto:contato@yugitcg.store" class="contact__channel">
+          <span class="contact__channel-label">E-mail</span>
+          <span class="contact__channel-value">contato&#64;yugitcg.store</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,128 @@
+<section class="catalog-hero">
+  <div class="container">
+    <span class="section-eyebrow">Catálogo completo</span>
+    <h1>Escolha sua carta lendária.</h1>
+    <p class="catalog-hero__sub">
+      {{ filtered.length }} de {{ allCards.length }} cartas · impressão premium em A4, A3 e A2.
+    </p>
+  </div>
+</section>
+
+<div class="catalog container">
+  <!-- =============== FILTROS =============== -->
+  <aside class="filters card-texture">
+    <h3 class="filters__title">Filtros</h3>
+
+    <div class="filters__group">
+      <label class="filters__label">Buscar</label>
+      <input type="text" class="filters__input" placeholder="Nome da carta..."
+             [(ngModel)]="search" (ngModelChange)="onFiltersChanged()" />
+    </div>
+
+    <div class="filters__group">
+      <label class="filters__label">Tipo</label>
+      <select class="filters__input" [(ngModel)]="selectedType" (ngModelChange)="onFiltersChanged()">
+        <option value="all">Todos os tipos</option>
+        <option *ngFor="let t of types" [ngValue]="t">{{ t }}</option>
+      </select>
+    </div>
+
+    <div class="filters__group">
+      <label class="filters__label">Raridade</label>
+      <div class="filters__chips">
+        <button class="filters__chip" [class.is-active]="selectedRarity === 'all'"
+                (click)="selectedRarity = 'all'; onFiltersChanged()">Todas</button>
+        <button *ngFor="let r of rarities" class="filters__chip"
+                [class.is-active]="selectedRarity === r"
+                (click)="selectedRarity = r; onFiltersChanged()">{{ r }}</button>
+      </div>
+    </div>
+
+    <div class="filters__group">
+      <label class="filters__label">
+        Preço máximo · <strong>{{ formatBRL(maxPrice) }}</strong>
+      </label>
+      <input type="range" min="20" max="200" step="10" class="filters__range"
+             [(ngModel)]="maxPrice" (ngModelChange)="onFiltersChanged()" />
+    </div>
+
+    <div class="filters__group">
+      <label class="filters__label">Ordenar por</label>
+      <select class="filters__input" [(ngModel)]="sort" (ngModelChange)="onFiltersChanged()">
+        <option value="name-asc">Nome (A → Z)</option>
+        <option value="name-desc">Nome (Z → A)</option>
+        <option value="price-asc">Preço (menor)</option>
+        <option value="price-desc">Preço (maior)</option>
+        <option value="rarity">Raridade</option>
+      </select>
+    </div>
+
+    <button class="btn btn--ghost btn--block" (click)="resetFilters()">Limpar filtros</button>
+  </aside>
+
+  <!-- =============== GRID =============== -->
+  <div class="catalog__main">
+    <div class="grid" #grid *ngIf="filtered.length > 0">
+      <article class="cat-card card-texture" *ngFor="let c of filtered" (click)="open(c)">
+        <div class="cat-card__img">
+          <img [src]="c.image" [alt]="c.name" loading="lazy" />
+          <span class="cat-card__rarity" [ngClass]="rarityClass(c.rarity)">{{ c.rarity }}</span>
+        </div>
+        <div class="cat-card__body">
+          <h3 class="cat-card__name">{{ c.name }}</h3>
+          <div class="cat-card__type" [ngClass]="typeClass(c.type)">{{ c.type }}</div>
+          <div class="cat-card__stats" *ngIf="c.atk !== undefined">
+            <span>ATK <strong>{{ c.atk }}</strong></span>
+            <span *ngIf="c.def !== undefined">DEF <strong>{{ c.def }}</strong></span>
+          </div>
+          <div class="cat-card__bottom">
+            <span class="cat-card__price">{{ formatBRL(c.price) }}</span>
+            <span class="cat-card__cta">Ver →</span>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="empty" *ngIf="filtered.length === 0">
+      <h3>Nenhuma carta encontrada.</h3>
+      <p>Ajuste os filtros ou limpe-os para ver todo o catálogo.</p>
+      <button class="btn" (click)="resetFilters()">Limpar filtros</button>
+    </div>
+  </div>
+</div>
+
+<!-- =============== MODAL DETALHE =============== -->
+<div class="modal" *ngIf="selected" (click)="close()">
+  <div class="modal__inner card-texture" (click)="$event.stopPropagation()">
+    <button class="modal__close" (click)="close()" aria-label="Fechar">✕</button>
+    <div class="modal__grid">
+      <div class="modal__img">
+        <img [src]="selected.image" [alt]="selected.name" />
+      </div>
+      <div class="modal__info">
+        <span class="cat-card__rarity" [ngClass]="rarityClass(selected.rarity)">{{ selected.rarity }}</span>
+        <h2>{{ selected.name }}</h2>
+        <div class="modal__type" [ngClass]="typeClass(selected.type)">{{ selected.type }}</div>
+
+        <dl class="modal__attrs">
+          <div *ngIf="selected.attribute !== '—'"><dt>Atributo</dt><dd>{{ selected.attribute }}</dd></div>
+          <div *ngIf="selected.level !== undefined"><dt>Nível</dt><dd>★ {{ selected.level }}</dd></div>
+          <div *ngIf="selected.atk !== undefined"><dt>ATK</dt><dd>{{ selected.atk }}</dd></div>
+          <div *ngIf="selected.def !== undefined"><dt>DEF</dt><dd>{{ selected.def }}</dd></div>
+        </dl>
+
+        <p class="modal__desc">{{ selected.description }}</p>
+
+        <div class="modal__price-box">
+          <div>
+            <span class="modal__price-label">Preço base (A4)</span>
+            <span class="modal__price">{{ formatBRL(selected.price) }}</span>
+          </div>
+          <a [href]="whatsappLink(selected)" target="_blank" rel="noopener" class="btn">
+            Comprar no WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

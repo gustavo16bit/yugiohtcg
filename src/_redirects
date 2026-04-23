@@ -1,0 +1,4 @@
+# Cloudflare Pages — SPA fallback
+# Garante que o Angular Router funcione para todas as rotas (/catalogo, etc.)
+# Qualquer caminho que não seja um arquivo estático retorna index.html com status 200.
+/* /index.html 200

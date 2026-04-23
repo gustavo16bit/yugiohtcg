@@ -1,0 +1,59 @@
+# Cloudflare Pages — Cabeçalhos HTTP de segurança e cache
+# Docs: https://developers.cloudflare.com/pages/configuration/headers/
+#
+# DOMÍNIO: substitua "yugitcg.com.br" pelo seu domínio real após configurar no Cloudflare.
+
+# ──────────────────────────────────────────
+# Todos os caminhos — segurança base
+# ──────────────────────────────────────────
+/*
+  # Evita que a página seja embutida em iframes (clickjacking)
+  X-Frame-Options: DENY
+
+  # Impede que o browser "adivinhe" o MIME type (sniffing attacks)
+  X-Content-Type-Options: nosniff
+
+  # Controla o cabeçalho Referer enviado em navegações
+  Referrer-Policy: strict-origin-when-cross-origin
+
+  # Força HTTPS por 2 anos, incluindo subdomínios (ative após confirmar HTTPS funcionando)
+  Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+
+  # Desabilita APIs de hardware/sensor desnecessárias
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
+
+  # Protege contra window.opener attacks em links externos
+  Cross-Origin-Opener-Policy: same-origin
+
+  # Content Security Policy
+  # Notas:
+  #   script-src 'unsafe-inline' → necessário para <script type="application/ld+json"> (JSON-LD/SEO)
+  #   style-src  'unsafe-inline' → necessário para anime.js (define estilos inline nas animações)
+  #   font-src   https://fonts.gstatic.com → Google Fonts
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; frame-ancestors 'none'; form-action 'self'; base-uri 'self'; upgrade-insecure-requests;
+
+# ──────────────────────────────────────────
+# JS com hash no nome → cache permanente (imutável)
+# Angular production build gera nomes como main.abc123.js
+# ──────────────────────────────────────────
+/*.js
+  Cache-Control: public, max-age=31536000, immutable
+
+# ──────────────────────────────────────────
+# CSS com hash no nome → cache permanente
+# ──────────────────────────────────────────
+/*.css
+  Cache-Control: public, max-age=31536000, immutable
+
+# ──────────────────────────────────────────
+# Assets (SVG, fontes locais, ícones) → 24h
+# Sem hash nos nomes, então cache moderado
+# ──────────────────────────────────────────
+/assets/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=3600
+
+# ──────────────────────────────────────────
+# index.html → sem cache (sempre busca versão nova)
+# ──────────────────────────────────────────
+/index.html
+  Cache-Control: no-cache, no-store, must-revalidate
