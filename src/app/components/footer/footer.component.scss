@@ -66,6 +66,16 @@
     color: var(--ygo-text-muted);
   }
   &__disclaimer { font-style: italic; max-width: 50%; text-align: right; }
+  &__dev {
+    white-space: nowrap;
+    a {
+      color: var(--ygo-gold);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      transition: color 0.2s ease;
+      &:hover { color: var(--ygo-gold-bright); }
+    }
+  }
 }
 
 @media (max-width: 900px) {
